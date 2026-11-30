@@ -178,14 +178,14 @@ const BRANDS = [
 ];
 const TIER = { budget: '平價', mid: '中價', high: '高價' };
 const NEWS = [
-  { brand: 'UNIQLO U', tag: '新季系列', title: '新一季系列上市', sub: '[上市日期]・實際以品牌公告為準', bg: '#27344F', fg: '#F3EFE7' },
-  { brand: 'GU', tag: '新品', title: '當季新品到店', sub: '[上市日期]・實際以品牌公告為準', bg: '#8B5E3C', fg: '#FFFFFF' },
-  { brand: 'BEAMS', tag: '聯名', title: '[聯名主題名稱]', sub: '[上市日期]・實際以品牌公告為準', bg: '#1D1C1A', fg: '#F3EFE7' }
+  { brand: 'UNIQLO U', tag: '2026 秋冬', title: 'Uniqlo U 創立 10 週年', sub: 'Christophe Lemaire 與 Sarah-Linh Tran 設計・詳見官網', bg: '#27344F', fg: '#F3EFE7', url: 'https://www.uniqlo.com/tw/zh_TW/c/all_men-collaboration-fw-uniqlo-u.html' },
+  { brand: 'GU × ENGINEERED GARMENTS', tag: '聯名', title: '首度推出配件 8 款新單品', sub: '2026/10/30 上市・NT$790–2,490', bg: '#8B5E3C', fg: '#FFFFFF', url: 'https://www.kingautos.net/371104' },
+  { brand: 'GU × rokh', tag: '聯名', title: '2026 秋冬女裝聯名系列', sub: '2026/10/05 上市・14 款 NT$590–1,790', bg: '#1D1C1A', fg: '#F3EFE7', url: 'https://www.setn.com/ampnews/1914090' }
 ];
 const DEALS = [
-  { brand: 'GU', badge: '感謝祭', title: 'GU 感謝祭', sub: '[活動期間]・指定商品優惠' },
-  { brand: 'UNIQLO', badge: '限定', title: '會員限定優惠', sub: '[活動期間]・以官方公告為準' },
-  { brand: 'ZARA', badge: '折扣', title: '季末折扣', sub: '[活動期間]・以官方公告為準' }
+  { brand: 'GU', badge: '已結束', ended: true, title: 'GU 感謝祭', sub: '2026/11/06–11/12・滿額贈隨行杯', url: 'https://faq-tw.gu-global.com/articles/zh_TW/Knowledge/000008100' },
+  { brand: 'UNIQLO', badge: '進行中', title: '人氣商品期間限定優惠', sub: '官網公告進行中(未標示截止日)・以官網為準', url: 'https://www.uniqlo.com/tw/zh_TW/' },
+  { brand: 'GU', badge: '官網', title: '查看 GU 最新優惠', sub: '優惠隨時更新・以官網公告為準', url: 'https://www.gu-global.com/tw/zh_TW/' }
 ];
 const PALETTES = [
   { name: '大地色系', c: ['#8B6B4A', '#D9CFB8', '#B5532F'], n: ['駝棕', '奶油', '鏽橘'] },
@@ -259,14 +259,14 @@ const bodyInfo = () => {
 // ===== 各頁面 =====
 function viewHome() {
   const b = bodyInfo();
-  const news = NEWS.map((n) => '<div style="flex:0 0 256px;min-height:140px;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:' + n.bg + ';color:' + n.fg + '"><div style="font-size:12px;font-weight:700;letter-spacing:.1em">' + n.brand + '・' + n.tag + '</div><div><div style="font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.3">' + n.title + '</div><div style="font-size:12px;margin-top:4px">' + n.sub + '</div></div></div>').join('');
-  const deals = DEALS.map((d) => '<div class="card" style="flex:0 0 220px;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">' + d.brand + '</span><span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent);color:var(--on-accent)">' + d.badge + '</span></div><div style="font-family:var(--serif);font-size:18px;font-weight:700">' + d.title + '</div><div class="note">' + d.sub + '</div></div>').join('');
+  const news = NEWS.map((n) => '<a href="' + n.url + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;flex:0 0 256px;min-height:140px;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:' + n.bg + ';color:' + n.fg + '"><div style="font-size:12px;font-weight:700;letter-spacing:.1em">' + n.brand + '・' + n.tag + '</div><div><div style="font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.3">' + n.title + '</div><div style="font-size:12px;margin-top:4px">' + n.sub + '</div></div></a>').join('');
+  const deals = DEALS.map((d) => '<a class="card" href="' + d.url + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;flex:0 0 220px;gap:10px' + (d.ended ? ';opacity:.7' : '') + '"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">' + d.brand + '</span><span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:' + (d.ended ? 'var(--surface2)' : 'var(--accent)') + ';color:' + (d.ended ? 'var(--muted)' : 'var(--on-accent)') + '">' + d.badge + '</span></div><div style="font-family:var(--serif);font-size:18px;font-weight:700">' + d.title + '</div><div class="note">' + d.sub + '</div></a>').join('');
   const tile = (k, t, s) => '<button class="tile" data-a="go" data-v="' + k + '" aria-label="' + t + '">' + svg(k, 26) + '<div><div style="font-size:16px;font-weight:700">' + t + '</div><div class="note" style="margin-top:2px">' + s + '</div></div></button>';
   const slider = (id, label, min, max, val, unit) => '<div><div style="display:flex;justify-content:space-between;font-size:14px"><label for="in-' + id + '" style="font-weight:500">' + label + '</label><span style="font-weight:700" id="lab-' + id + '">' + val + ' ' + unit + '</span></div><input id="in-' + id + '" type="range" data-in="' + id + '" min="' + min + '" max="' + max + '" step="1" value="' + val + '"></div>';
   return '<div><div class="note" style="letter-spacing:.12em">2026・11</div><h1 class="h1" style="font-size:34px;line-height:1.2">穿搭攻略</h1><p class="sub">從色彩、版型到風格,找到適合你的穿法。</p></div>' +
     '<div class="cols"><div class="col-main">' +
-    '<section><div class="sechead"><h2 class="h2">新品上市</h2><span class="note">示意資料</span></div><div class="cards">' + news + '</div></section>' +
-    '<section><div class="sechead"><h2 class="h2">優惠活動</h2><span class="note">示意資料</span></div><div class="cards">' + deals + '</div></section>' +
+    '<section><div class="sechead"><h2 class="h2">新品上市</h2><span class="note">資料整理於 2026/11/30</span></div><div class="cards">' + news + '</div></section>' +
+    '<section><div class="sechead"><h2 class="h2">優惠活動</h2><span class="note">以品牌官網為準</span></div><div class="cards">' + deals + '</div></section>' +
     '<section><h2 class="h2" style="margin-bottom:12px">功能</h2><div class="feat">' + tile('tips', '穿搭小技巧', '色彩・版型・比例') + tile('styles', '風格展現', '工裝・日系・老錢') + tile('looks', '穿搭圖鑑', '照片・單品・配色') + tile('brands', '品牌建議', '依風格・價位篩選') + '</div></section>' +
     '</div>' +
     '<section class="card"><div><h2 class="h2">你的基本資料</h2><p class="note" style="margin-top:4px">用來推薦適合你的風格與版型,僅作為示範,不會上傳。</p></div>' +
