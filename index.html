@@ -1,0 +1,536 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>穿搭攻略</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 版面概念:手機單欄加底部分頁,電腦頂部導覽加多欄;主角是穿搭照片 */
+:root{
+  --bg:#F3EFE7; --surface:#FBF9F4; --surface2:#EAE4D6; --ink:#1D1C1A; --muted:#5E5A53;
+  --line:#DDD6C8; --line2:#D4CCBC; --accent:#A8431F; --on-accent:#FFFFFF; --inv-bg:#1D1C1A; --inv-fg:#F3EFE7;
+  --serif:'Noto Serif TC',serif; --sans:'Noto Sans TC',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#171614; --surface:#211F1C; --surface2:#2C2925; --ink:#F2EDE3; --muted:#B4AD9F;
+    --line:#38342F; --line2:#47423B; --accent:#E8895F; --on-accent:#1A1917; --inv-bg:#F2EDE3; --inv-fg:#1D1C1A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#171614; --surface:#211F1C; --surface2:#2C2925; --ink:#F2EDE3; --muted:#B4AD9F;
+  --line:#38342F; --line2:#47423B; --accent:#E8895F; --on-accent:#1A1917; --inv-bg:#F2EDE3; --inv-fg:#1D1C1A; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px}
+button{font-family:inherit;cursor:pointer;color:inherit}
+h1,h2,p{margin:0}
+.app{height:100%;display:flex;flex-direction:column;min-height:0}
+.scroll{flex:1 1 0;min-height:0;overflow-y:auto}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto;padding-top:24px;padding-bottom:32px}
+.screen{display:flex;flex-direction:column;gap:22px}
+.topbar{display:none;background:var(--surface);border-bottom:1px solid var(--line);flex:0 0 auto}
+.topin{max-width:1160px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--serif);font-size:22px;font-weight:700}
+.topnav{display:flex;gap:4px}
+.navlink{border:0;border-bottom:3px solid transparent;background:transparent;min-height:64px;padding:0 18px;font-size:15px;font-weight:700;color:var(--muted)}
+.navlink.on{color:var(--accent);border-bottom-color:var(--accent)}
+.bottomnav{display:flex;flex:0 0 auto;border-top:1px solid var(--line);background:var(--surface)}
+.tabbtn{flex:1 1 0;border:0;background:transparent;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;padding:0;color:var(--muted)}
+.tabbtn.on{color:var(--accent)}
+.chip{border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font-size:14px;font-weight:500;white-space:nowrap;flex:0 0 auto}
+.chip.on{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
+.btn{border:0;background:var(--accent);color:var(--on-accent);border-radius:12px;min-height:48px;padding:0 18px;font-size:15px;font-weight:700}
+.btn2{border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:12px;min-height:48px;padding:0 18px;font-size:15px;font-weight:700}
+.slot{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;text-align:left;min-height:56px;display:flex;align-items:center;gap:10px}
+.slot.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tile{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:16px;text-align:left;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.tile:hover{border-color:var(--accent)}
+.tile svg{stroke:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0;height:32px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.cards{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.h2{font-family:var(--serif);font-size:18px;font-weight:700}
+.h1{font-family:var(--serif);font-size:28px;font-weight:700}
+.sub{font-size:14px;color:var(--muted);margin-top:4px}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.col-main{display:flex;flex-direction:column;gap:28px;min-width:0}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.cardbody{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.look{border:0;padding:0;background:transparent;text-align:left;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ph{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--surface2);box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(0,0,0,.10)}
+.ph .bands{position:absolute;inset:0;display:flex}
+.ph .bands i{flex:1}
+.ph .ghost{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:14px;text-align:center;font-size:12px;color:#fff}
+.ph .ghost span{background:rgba(20,18,16,.72);padding:3px 10px;border-radius:999px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;background:var(--surface2)}
+.ph img.ok{opacity:1}
+.ph.big{max-width:520px}
+.ldetail{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.look:hover .ph{box-shadow:0 2px 4px rgba(0,0,0,.1),0 14px 34px rgba(0,0,0,.16)}
+.brandgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.res{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.insp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rule{display:flex;gap:14px;padding:14px 4px;border-top:1px solid var(--line)}
+.rule b{font-family:var(--serif);font-size:20px;color:var(--accent);width:28px;flex:0 0 28px}
+.wheelrow{display:flex;flex-direction:column;gap:20px}
+.wheel{position:relative;width:min(240px,100%);aspect-ratio:1;margin:0 auto;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface2)}
+.hue{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;opacity:.55}
+.hue.on{opacity:1;border-color:var(--ink);box-shadow:0 0 0 2px var(--surface)}
+.hue.main{width:38px;height:38px;margin:-19px 0 0 -19px}
+.wc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:20px;pointer-events:none}
+.wc small{font-size:12px;font-weight:400;color:var(--muted)}
+.swatch{width:44px;height:44px;border-radius:50%;border:0;padding:0}
+.pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--surface2)}
+@media (min-width: 900px){
+  .topbar{display:block}
+  .bottomnav{display:none}
+  .wrap{padding-top:36px;padding-bottom:64px}
+  .screen{gap:28px}
+  .hscroll,.cards{flex-wrap:wrap;overflow:visible;margin-right:0}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cols{grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start}
+  .feat{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+  .cardbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+  .lgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .ldetail{grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:40px;align-items:start}
+  .brandgrid{grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:start}
+  .res{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .insp{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+</style>
+
+<input type="file" accept="image/*" id="photo-in" hidden aria-label="選擇照片">
+<div class="app">
+<header class="topbar"><div class="topin gut">
+  <div class="brand">穿搭攻略</div>
+  <nav class="topnav" aria-label="主選單" id="topnav"></nav>
+</div></header>
+<main class="scroll"><div class="wrap gut">
+  <section id="s-home" class="screen" hidden></section>
+  <section id="s-tips" class="screen" hidden></section>
+  <section id="s-styles" class="screen" hidden></section>
+  <section id="s-looks" class="screen" hidden></section>
+  <section id="s-brands" class="screen" hidden></section>
+</div></main>
+<nav class="bottomnav gut" aria-label="主選單" id="bottomnav"></nav>
+</div>
+
+<script>
+// ===== 資料 =====
+const $ = (s, r) => (r || document).querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const PARTS = { top: '上衣', outer: '外套', bottom: '下身', shoe: '鞋', acc: '配件' };
+const SLOT_ORDER = ['outer', 'top', 'bottom', 'shoe'];
+const ITEMS = {
+  top: [{ id: 'henley', name: '亨利領T' }, { id: 'plaid', name: '格紋襯衫' }, { id: 'oxford', name: '牛津襯衫' }, { id: 'knit', name: '針織衫' }, { id: 'tee', name: 'T恤' }, { id: 'camp', name: '開領襯衫' }],
+  outer: [{ id: 'none', name: '不穿外套' }, { id: 'denim', name: '牛仔外套' }, { id: 'blazer', name: '西裝外套' }, { id: 'chore', name: '工裝外套' }, { id: 'bomber', name: '飛行外套' }],
+  bottom: [{ id: 'jeans', name: '牛仔褲' }, { id: 'slacks', name: '西裝褲' }, { id: 'cargo', name: '工裝寬褲' }],
+  shoe: [{ id: 'sneaker', name: '球鞋' }, { id: 'loafer', name: '樂福鞋' }, { id: 'boot', name: '工裝靴' }, { id: 'sandal', name: '涼鞋' }],
+  acc: [{ id: 'cap', name: '棒球帽' }, { id: 'belt', name: '皮帶' }]
+};
+const COLORS = [
+  { hex: '#EDE6D6', n: '奶油' }, { hex: '#C9B79C', n: '卡其' }, { hex: '#8B5E3C', n: '棕' },
+  { hex: '#4A6A8E', n: '丹寧藍' }, { hex: '#27344F', n: '深藍' }, { hex: '#2B2B2B', n: '黑' }
+];
+const nameOf = (slot, id) => (ITEMS[slot].find((x) => x.id === id) || { name: '' }).name;
+const STYLES = {
+  workwear: { name: '美式工裝風', en: 'AMERICAN WORKWEAR', desc: '源自勞動服的耐穿機能,以丹寧、厚棉與大地色為核心,線條硬挺、帶一點粗獷感。', kw: ['丹寧', '厚棉', '大地色', '疊穿'], pal: ['#27344F', '#8B5E3C', '#C9B79C', '#2B2B2B'],
+    sel: { top: 'plaid', outer: 'chore', bottom: 'jeans', shoe: 'boot' }, col: { top: '#8B5E3C', outer: '#C9B79C', bottom: '#27344F', shoe: '#8B5E3C' } },
+  japan: { name: '日系街頭風', en: 'JAPANESE STREET', desc: '低飽和的中性色疊穿,寬鬆但有比例,重點在輪廓層次與細節的小心機。', kw: ['低飽和', '寬鬆', '層次', '輪廓'], pal: ['#EDE6D6', '#4A6A8E', '#C9B79C', '#2B2B2B'],
+    sel: { top: 'henley', outer: 'denim', bottom: 'cargo', shoe: 'sneaker' }, col: { top: '#EDE6D6', outer: '#4A6A8E', bottom: '#C9B79C', shoe: '#EDE6D6' } },
+  oldmoney: { name: '老錢風', en: 'OLD MONEY', desc: '低調的質感路線:米白、深藍、駝色,合身剪裁與好材質,不靠 logo 取勝。', kw: ['剪裁', '羊毛', '米白深藍', '低調'], pal: ['#EDE6D6', '#27344F', '#B08D57', '#4A5B3F'],
+    sel: { top: 'oxford', outer: 'blazer', bottom: 'slacks', shoe: 'loafer' }, col: { top: '#EDE6D6', outer: '#27344F', bottom: '#C9B79C', shoe: '#8B5E3C' } },
+  korean: { name: '韓系簡約風', en: 'KOREAN MINIMAL', desc: '乾淨俐落的單色系搭配,版型挺而不厚重,用材質與長短比例做出高級感。', kw: ['單色', '俐落', '直筒', '比例'], pal: ['#EDE6D6', '#C9B79C', '#7C7A74', '#2B2B2B'],
+    sel: { top: 'knit', outer: 'blazer', bottom: 'slacks', shoe: 'sneaker' }, col: { top: '#EDE6D6', outer: '#2B2B2B', bottom: '#2B2B2B', shoe: '#EDE6D6' } },
+  smartcasual: { name: 'Smart Casual', en: '半正式休閒', desc: '介於正式與休閒之間:用剪裁好的西裝褲、針織或亨利領上衣與皮鞋,不打領帶也有整齊感。', kw: ['半正式', '西裝褲', '皮鞋', '同色系深淺'], pal: ['#C9B79C', '#2B2B2B', '#27344F', '#EDE6D6'],
+    sel: { top: 'henley', outer: 'none', bottom: 'slacks', shoe: 'loafer' }, col: { top: '#C9B79C', outer: '#27344F', bottom: '#2B2B2B', shoe: '#2B2B2B' } }
+};
+const STYLE_IDS = ['workwear', 'japan', 'oldmoney', 'korean', 'smartcasual'];
+const BRANDS = [
+  { name: 'UNIQLO', tier: 'budget', styles: ['japan', 'korean', 'oldmoney', 'smartcasual'], ch: '實體門市・官方網站', note: '基本款齊全、版型穩定,適合當打底與入門。', parts: { top: ['henley', 'oxford', 'knit'], outer: ['blazer', 'denim'], bottom: ['slacks', 'jeans'], shoe: [] } },
+  { name: 'GU', tier: 'budget', styles: ['japan', 'korean'], ch: '實體門市・官方網站', note: '當季流行款多、價格親民,適合嘗試新風格。', parts: { top: ['henley', 'knit', 'plaid'], outer: ['denim'], bottom: ['cargo', 'slacks', 'jeans'], shoe: [] } },
+  { name: 'lativ', tier: 'budget', styles: ['korean', 'japan'], ch: '官方網站・電商平台', note: '基本款與機能款為主,適合補齊日常單品。', parts: { top: ['henley', 'knit', 'oxford'], outer: [], bottom: ['slacks'], shoe: [] } },
+  { name: 'ZARA', tier: 'mid', styles: ['korean', 'oldmoney', 'japan', 'smartcasual'], ch: '實體門市・官方網站', note: '剪裁款式更新快,西裝與寬褲選擇多。', parts: { top: ['knit', 'oxford'], outer: ['blazer'], bottom: ['slacks', 'cargo'], shoe: [] } },
+  { name: "Levi's", tier: 'mid', styles: ['workwear', 'japan'], ch: '專櫃・官方網站', note: '丹寧代表品牌,牛仔褲與牛仔外套是核心。', parts: { top: ['plaid'], outer: ['denim'], bottom: ['jeans'], shoe: [] } },
+  { name: 'Dickies', tier: 'mid', styles: ['workwear'], ch: '專櫃・電商平台', note: '工裝褲與工作外套經典,耐穿好打理。', parts: { top: ['plaid'], outer: ['chore'], bottom: ['cargo', 'slacks'], shoe: [] } },
+  { name: 'Carhartt WIP', tier: 'high', styles: ['workwear', 'japan'], ch: '專賣店・官方網站', note: '工裝血統結合街頭設計,外套與寬褲辨識度高。', parts: { top: ['henley'], outer: ['chore'], bottom: ['cargo', 'jeans'], shoe: [] } },
+  { name: 'BEAMS', tier: 'high', styles: ['japan', 'oldmoney', 'smartcasual'], ch: '專賣店・百貨', note: '日系選物代表,疊穿與配色參考價值高。', parts: { top: ['oxford', 'knit', 'henley'], outer: ['denim', 'blazer'], bottom: ['cargo', 'slacks'], shoe: [] } },
+  { name: 'Ralph Lauren', tier: 'high', styles: ['oldmoney', 'smartcasual'], ch: '專櫃・官方網站', note: '老錢風靈魂品牌,襯衫、針織與西裝外套最具代表。', parts: { top: ['oxford', 'knit'], outer: ['blazer'], bottom: ['slacks'], shoe: [] } },
+  { name: 'Brooks Brothers', tier: 'high', styles: ['oldmoney', 'smartcasual'], ch: '專櫃・官方網站', note: '美式學院與正裝傳統,牛津襯衫為經典。', parts: { top: ['oxford'], outer: ['blazer'], bottom: ['slacks'], shoe: [] } },
+  { name: 'Converse', tier: 'budget', styles: ['workwear', 'japan', 'korean'], ch: '實體門市・電商平台', note: '帆布球鞋百搭,各風格都能當入門鞋款。', parts: { top: [], outer: [], bottom: [], shoe: ['sneaker'] } },
+  { name: 'New Balance', tier: 'mid', styles: ['japan', 'korean', 'oldmoney'], ch: '專賣店・官方網站', note: '復古慢跑鞋型,低調耐看,搭配彈性大。', parts: { top: [], outer: [], bottom: [], shoe: ['sneaker'] } },
+  { name: 'Clarks', tier: 'mid', styles: ['oldmoney', 'korean', 'smartcasual'], ch: '專櫃・官方網站', note: '樂福鞋與皮鞋穩定,適合通勤與老錢風。', parts: { top: [], outer: [], bottom: [], shoe: ['loafer'] } },
+  { name: 'Dr. Martens', tier: 'high', styles: ['workwear', 'japan', 'smartcasual'], ch: '專賣店・官方網站', note: '經典馬汀靴與厚底樂福鞋,為造型加分。', parts: { top: [], outer: [], bottom: [], shoe: ['boot', 'loafer'] } },
+  { name: 'Timberland', tier: 'high', styles: ['workwear'], ch: '專賣店・官方網站', note: '工裝靴代表,與丹寧、大地色最搭。', parts: { top: [], outer: [], bottom: [], shoe: ['boot'] } }
+];
+const TIER = { budget: '平價', mid: '中價', high: '高價' };
+const NEWS = [
+  { brand: 'UNIQLO U', tag: '新季系列', title: '新一季系列上市', sub: '[上市日期]・實際以品牌公告為準', bg: '#27344F', fg: '#F3EFE7' },
+  { brand: 'GU', tag: '新品', title: '當季新品到店', sub: '[上市日期]・實際以品牌公告為準', bg: '#8B5E3C', fg: '#FFFFFF' },
+  { brand: 'BEAMS', tag: '聯名', title: '[聯名主題名稱]', sub: '[上市日期]・實際以品牌公告為準', bg: '#1D1C1A', fg: '#F3EFE7' }
+];
+const DEALS = [
+  { brand: 'GU', badge: '感謝祭', title: 'GU 感謝祭', sub: '[活動期間]・指定商品優惠' },
+  { brand: 'UNIQLO', badge: '限定', title: '會員限定優惠', sub: '[活動期間]・以官方公告為準' },
+  { brand: 'ZARA', badge: '折扣', title: '季末折扣', sub: '[活動期間]・以官方公告為準' }
+];
+const PALETTES = [
+  { name: '大地色系', c: ['#8B6B4A', '#D9CFB8', '#B5532F'], n: ['駝棕', '奶油', '鏽橘'] },
+  { name: '黑白灰', c: ['#BDB9B0', '#2B2B2B', '#A8431F'], n: ['淺灰', '炭黑', '紅磚'] },
+  { name: '藏青米白', c: ['#27344F', '#EDE6D6', '#B08D57'], n: ['藏青', '米白', '駝金'] },
+  { name: '軍綠卡其', c: ['#5B6340', '#D8C9A8', '#C9A24B'], n: ['橄欖綠', '卡其', '芥黃'] },
+  { name: '丹寧白', c: ['#4A6A8E', '#F2F0EA', '#8B5E3C'], n: ['丹寧藍', '亮白', '皮革棕'] },
+  { name: '酒紅灰', c: ['#9A9CA0', '#5E2A33', '#EDE6D6'], n: ['中灰', '酒紅', '米白'] },
+  { name: '霧粉奶茶', c: ['#CDB9A6', '#C9A9A6', '#4A4440'], n: ['奶茶', '霧粉', '深咖'] }
+];
+const hsl2hex = (h, s, l) => { s /= 100; l /= 100; const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return '#' + [f(0), f(8), f(4)].map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('').toUpperCase(); };
+const HUE_NAMES = ['紅', '橘紅', '橘', '黃', '黃綠', '綠', '青綠', '青', '藍', '藍紫', '紫', '紫紅'];
+function wheelCard() {
+  const i = S.hue, comp = S.wmode === 'comp';
+  const sel = comp ? [i, (i + 6) % 12] : [(i + 11) % 12, i, (i + 1) % 12];
+  const dots = [];
+  for (let k = 0; k < 12; k++) {
+    const a = (k * 30 - 90) * Math.PI / 180, x = 50 + 38 * Math.cos(a), y = 50 + 38 * Math.sin(a), on = sel.includes(k);
+    dots.push('<button class="hue' + (on ? ' on' : '') + (k === i ? ' main' : '') + '" data-a="hue" data-v="' + k + '" aria-label="' + HUE_NAMES[k] + '" style="left:' + x + '%;top:' + y + '%;background:' + hsl2hex(k * 30, 65, 50) + '"></button>');
+  }
+  const cols = sel.map((k) => ({ k, hex: hsl2hex(k * 30, 60, 48), soft: hsl2hex(k * 30, 35, 80), deep: hsl2hex(k * 30, 50, 24) }));
+  const tip = comp ? '對比色在色輪正對面,視覺衝擊強。建議一色當主色(70%),對面色只做小面積點綴(5%~10%),再用黑白灰或米色緩衝。' : '相近色在色輪上相鄰(約 30°),天然和諧、不易出錯。靠明度深淺做層次,再用一點中性色或對比色點綴就很耐看。';
+  return '<div class="card" style="grid-column:1/-1"><div style="font-size:16px;font-weight:700">色輪配色</div><div class="hscroll" style="margin-right:0">' + chips([{ id: 'comp', label: '對比色搭配' }, { id: 'ana', label: '相近色搭配' }], S.wmode, 'wmode') + '</div>' +
+    '<div class="wheelrow"><div style="display:flex;flex-direction:column;gap:12px">' + cols.map((c) => '<div style="display:flex;height:44px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"><div style="flex:3;background:' + c.hex + '"></div><div style="flex:1;background:' + c.soft + '"></div><div style="flex:1;background:' + c.deep + '"></div></div>').join('') + '<p class="note" style="font-size:13px">' + tip + '</p><p class="note">點下方色輪上的圓點換主色;每條色帶由左至右是主色、淡色、深色。</p></div>' +
+    '<div class="wheel">' + dots.join('') + '<div class="wc">' + HUE_NAMES[i] + '<small>' + (comp ? '對比 ' + HUE_NAMES[(i + 6) % 12] : '鄰近 ' + HUE_NAMES[(i + 11) % 12] + '、' + HUE_NAMES[(i + 1) % 12]) + '</small></div></div></div></div>';
+}
+const COLOR_RULES = [
+  { t: '三色原則', d: '全身主色不超過三種,黑、白、灰可視為中性色,不計入。' },
+  { t: '同色系深淺', d: '同一色相的深淺層次最安全,例如米白、駝色、深棕。' },
+  { t: '鞋與配件呼應', d: '鞋、腰帶或包款與上身色呼應,整體會更完整。' },
+  { t: '冷暖不混戰', d: '一套裡以冷色或暖色為主,另一種只做小面積點綴。' }
+];
+const FITS = [
+  { name: '上寬下窄', tw: 66, bw: 36, desc: '寬版上衣配合身褲,重心在上,適合想修飾臀腿的人。' },
+  { name: '上窄下寬', tw: 44, bw: 60, desc: '合身上衣配寬褲,拉長視覺腿線,日常最百搭。' },
+  { name: '整體寬鬆', tw: 66, bw: 60, desc: '街頭感強,要注意布料垂墜與長度,避免顯得鬆垮。' },
+  { name: '整體合身', tw: 44, bw: 36, desc: '俐落乾淨,適合身形比例好或想展現線條的場合。' }
+];
+const FIT_RULES = [
+  { t: '肩線', d: '襯衫與外套的肩縫落在肩點上,是判斷合身與否的第一步。' },
+  { t: '衣長', d: '合身上衣下擺約在褲頭下方;寬版款可到臀部上緣。' },
+  { t: '褲長', d: '直筒褲落在鞋面上方,九分褲露出腳踝,各有不同效果。' },
+  { t: '布料挺度', d: '同樣的版型,挺的布料更修飾身形,軟的布料更顯垂墜。' }
+];
+
+const S = {
+  screen: 'home', h: 170, w: 62, age: 24, gender: 'neutral', saved: false,
+  tipCat: 'color', palette: 0, hue: 8, wmode: 'comp', fitIdx: 0, tuck: false,
+  styleId: 'workwear', look: null, lStyle: 'all', lGender: 'all',
+  fStyle: 'all', fTier: 'all', fPart: 'all'
+};
+
+const ICON = {
+  home: '<path d="M3 11L12 3l9 8v9h-7v-6h-4v6H3z"></path>',
+  tips: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"></path>',
+  styles: '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>',
+  looks: '<rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="M21 16l-5-5-8 8"></path>',
+  brands: '<path d="M3 12V4h8l10 10-7 7z"></path><circle cx="7.5" cy="8.5" r="1.2"></circle>'
+};
+const svg = (k, s) => '<svg width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + '</svg>';
+const NAV = [['home', '首頁', '首頁'], ['tips', '穿搭小技巧', '技巧'], ['styles', '風格展現', '風格'], ['looks', '穿搭圖鑑', '圖鑑'], ['brands', '品牌建議', '品牌']];
+
+const chips = (list, cur, act, inner) => list.map((x) => '<button class="chip' + (cur === x.id ? ' on' : '') + '" data-a="' + act + '" data-v="' + x.id + '">' + x.label + '</button>').join('');
+const bodyInfo = () => {
+  const bmi = S.w / Math.pow(S.h / 100, 2);
+  const tier = bmi < 18.5 ? '偏瘦' : bmi < 24 ? '標準' : '偏壯';
+  const gname = { male: '男', female: '女', neutral: '不指定' }[S.gender];
+  return { bmi, tier, line: S.h + ' cm・' + S.w + ' kg・' + S.age + ' 歲・' + gname + '・' + tier + '身形' };
+};
+
+// ===== 各頁面 =====
+function viewHome() {
+  const b = bodyInfo();
+  const news = NEWS.map((n) => '<div style="flex:0 0 256px;min-height:140px;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:' + n.bg + ';color:' + n.fg + '"><div style="font-size:12px;font-weight:700;letter-spacing:.1em">' + n.brand + '・' + n.tag + '</div><div><div style="font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.3">' + n.title + '</div><div style="font-size:12px;margin-top:4px">' + n.sub + '</div></div></div>').join('');
+  const deals = DEALS.map((d) => '<div class="card" style="flex:0 0 220px;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">' + d.brand + '</span><span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent);color:var(--on-accent)">' + d.badge + '</span></div><div style="font-family:var(--serif);font-size:18px;font-weight:700">' + d.title + '</div><div class="note">' + d.sub + '</div></div>').join('');
+  const tile = (k, t, s) => '<button class="tile" data-a="go" data-v="' + k + '" aria-label="' + t + '">' + svg(k, 26) + '<div><div style="font-size:16px;font-weight:700">' + t + '</div><div class="note" style="margin-top:2px">' + s + '</div></div></button>';
+  const slider = (id, label, min, max, val, unit) => '<div><div style="display:flex;justify-content:space-between;font-size:14px"><label for="in-' + id + '" style="font-weight:500">' + label + '</label><span style="font-weight:700" id="lab-' + id + '">' + val + ' ' + unit + '</span></div><input id="in-' + id + '" type="range" data-in="' + id + '" min="' + min + '" max="' + max + '" step="1" value="' + val + '"></div>';
+  return '<div><div class="note" style="letter-spacing:.12em">2026・11</div><h1 class="h1" style="font-size:34px;line-height:1.2">穿搭攻略</h1><p class="sub">從色彩、版型到風格,找到適合你的穿法。</p></div>' +
+    '<div class="cols"><div class="col-main">' +
+    '<section><div class="sechead"><h2 class="h2">新品上市</h2><span class="note">示意資料</span></div><div class="cards">' + news + '</div></section>' +
+    '<section><div class="sechead"><h2 class="h2">優惠活動</h2><span class="note">示意資料</span></div><div class="cards">' + deals + '</div></section>' +
+    '<section><h2 class="h2" style="margin-bottom:12px">功能</h2><div class="feat">' + tile('tips', '穿搭小技巧', '色彩・版型・比例') + tile('styles', '風格展現', '工裝・日系・老錢') + tile('looks', '穿搭圖鑑', '照片・單品・配色') + tile('brands', '品牌建議', '依風格・價位篩選') + '</div></section>' +
+    '</div>' +
+    '<section class="card"><div><h2 class="h2">你的基本資料</h2><p class="note" style="margin-top:4px">用來推薦適合你的風格與版型,僅作為示範,不會上傳。</p></div>' +
+    slider('h', '身高', 140, 200, S.h, 'cm') + slider('w', '體重', 35, 120, S.w, 'kg') + slider('age', '年齡', 12, 70, S.age, '歲') +
+    '<div><div style="font-size:14px;font-weight:500;margin-bottom:8px">性別</div><div style="display:flex;gap:8px;flex-wrap:wrap">' + chips([{ id: 'male', label: '男' }, { id: 'female', label: '女' }, { id: 'neutral', label: '不指定' }], S.gender, 'gender') + '</div></div>' +
+    '<button class="btn" data-a="save">儲存資料</button><div id="saved" class="note" style="padding:12px;border-radius:12px;background:var(--surface2);color:var(--ink);font-size:13px" hidden></div></section></div>';
+}
+function updSaved() {
+  const el = $('#saved');
+  if (!el) return;
+  el.hidden = !S.saved;
+  if (S.saved) el.textContent = '已儲存:' + bodyInfo().line + '。風格推薦、圖鑑建議與小技巧都會依此調整。';
+}
+
+function viewTips() {
+  const cats = chips([{ id: 'color', label: '色彩搭配' }, { id: 'fit', label: '版型挑選' }, { id: 'prop', label: '身形比例' }], S.tipCat, 'tipcat');
+  const rules = (list) => '<div>' + list.map((r, i) => '<div class="rule"><b>' + String(i + 1).padStart(2, '0') + '</b><div><div style="font-size:15px;font-weight:700">' + r.t + '</div><div class="note" style="font-size:13px;margin-top:2px">' + r.d + '</div></div></div>').join('') + '</div>';
+  let body = '';
+  if (S.tipCat === 'color') {
+    const p = PALETTES[S.palette], roles = [['基礎色', 70, 0], ['輔色', 25, 1], ['點綴色', 5, 2]];
+    body = '<div class="two"><div class="card"><div style="font-size:16px;font-weight:700">70 / 25 / 5 配色比例</div><div class="hscroll" style="margin-right:0">' + chips(PALETTES.map((x, i) => ({ id: i, label: x.name })), S.palette, 'pal') + '</div>' +
+      '<div style="display:flex;height:64px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)">' + roles.map((r) => '<div style="flex:' + r[1] + ';background:' + p.c[r[2]] + '"></div>').join('') + '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:8px">' + roles.map((r) => '<div style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="width:16px;height:16px;border-radius:50%;background:' + p.c[r[2]] + ';box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);flex:0 0 auto"></span><span style="font-weight:700;width:56px">' + r[0] + '</span><span style="color:var(--muted)">' + p.n[r[2]] + '・' + r[1] + '%</span></div>').join('') + '</div></div>' + rules(COLOR_RULES) + wheelCard() + '</div>';
+  } else if (S.tipCat === 'fit') {
+    const f = FITS[S.fitIdx], tx = (120 - f.tw) / 2, bx = (120 - f.bw) / 2;
+    body = '<div class="two"><div class="card"><div style="font-size:16px;font-weight:700">上下身版型組合</div><div class="hscroll" style="margin-right:0">' + chips(FITS.map((x, i) => ({ id: i, label: x.name })), S.fitIdx, 'fit') + '</div>' +
+      '<div style="display:flex;gap:16px;align-items:center"><svg viewBox="0 0 120 140" width="120" height="140" role="img" aria-label="' + f.name + '版型示意" style="flex:0 0 120px"><rect x="' + tx + '" y="8" width="' + f.tw + '" height="58" rx="8" fill="#27344F"></rect><rect x="' + bx + '" y="70" width="' + f.bw + '" height="62" rx="6" fill="#C9B79C"></rect></svg>' +
+      '<div style="font-size:13px;line-height:1.7;color:var(--muted)"><b style="color:var(--ink)">' + f.name + '</b><br>' + f.desc + '</div></div></div>' + rules(FIT_RULES) + '</div>';
+  } else {
+    const b = bodyInfo();
+    const ha = S.h < 160 ? '身高偏嬌小:以高腰線、上短下長與同色系縱向延伸為主,避免過長外套切斷腿長。' : S.h < 175 ? '身高適中:多數版型都能駕馭,可以放心嘗試寬版與長版。' : '身高有優勢:長版外套與寬褲很好撐,注意上衣下擺別太短而失去比例。';
+    const ba = b.bmi < 18.5 ? '身形偏瘦:用疊穿、寬版與橫向條紋增加份量,避免全身過度合身。' : b.bmi < 24 ? '身形標準:版型選擇彈性大,合身與寬鬆都可以依風格決定。' : '身形偏壯:選挺度足的布料、直筒褲與深色,肩線要合身,避免過度貼身。';
+    const aa = S.age < 22 ? '可以大膽嘗試街頭與潮流單品,用配件快速變換風格。' : S.age < 36 ? '通勤與休閒可以混搭,投資一件好外套效益最高。' : '偏好質感面料與合身剪裁,更顯俐落成熟。';
+    const adv = [[ '身高 ' + S.h + ' cm', ha], [b.tier + '身形', ba], [S.age + ' 歲', aa]];
+    body = '<div class="two"><div class="card"><div style="font-size:16px;font-weight:700">身形分割比例</div><button class="chip' + (S.tuck ? ' on' : '') + '" data-a="tuck" style="align-self:flex-start">上衣紮進褲頭 / 高腰</button>' +
+      '<div style="display:flex;height:56px;border-radius:12px;overflow:hidden"><div style="flex:' + (S.tuck ? 40 : 50) + ';background:#27344F;color:#F3EFE7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">上身</div><div style="flex:' + (S.tuck ? 60 : 50) + ';background:#C9B79C;color:#1D1C1A;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">下身</div></div>' +
+      '<div class="note" style="font-size:13px">' + (S.tuck ? '上身 : 下身 = 4 : 6,分割線上移,腿線視覺更長。' : '上身 : 下身 = 5 : 5,是最直接的基準比例。') + '</div></div>' +
+      '<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:16px;font-weight:700">依你的資料</div>' + adv.map((a) => '<div style="background:var(--surface2);border-radius:12px;padding:12px 14px"><div style="font-size:12px;font-weight:700;color:var(--accent)">' + a[0] + '</div><div style="font-size:14px;line-height:1.6;margin-top:2px">' + a[1] + '</div></div>').join('') + '<div class="note">想更新資料,回首頁調整即可。</div></div></div>';
+  }
+  return '<div><h1 class="h1">穿搭小技巧</h1><p class="sub">先懂原則,再玩風格。</p></div><div class="hscroll">' + cats + '</div>' + body;
+}
+
+function viewStyles() {
+  const b = bodyInfo(), st = STYLES[S.styleId];
+  const rec = b.bmi < 18.5 ? { ids: ['workwear', 'japan'], why: '偏瘦身形適合靠疊穿與厚料增加份量。' } : b.bmi < 24 ? { ids: ['oldmoney', 'japan'], why: '標準身形的版型彈性大,剪裁型與寬鬆型都能駕馭。' } : { ids: ['oldmoney', 'korean'], why: '偏壯身形適合挺度足的布料、深色與直筒線條。' };
+  const extra = S.h < 165 ? '並以高腰與短版上衣拉長比例。' : S.h >= 178 ? '身高優勢也能嘗試長版與寬褲。' : '';
+  const pieces = SLOT_ORDER.filter((k) => st.sel[k] !== 'none').map((k) => '<div style="display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-top:1px solid var(--line)"><span style="color:var(--muted)">' + PARTS[k] + '</span><span style="font-weight:500">' + nameOf(k, st.sel[k]) + '</span></div>').join('');
+  return '<div><h1 class="h1">風格展現</h1><p class="sub">挑一個風格,直接看對應的穿搭照片。</p></div>' +
+    '<div style="background:var(--inv-bg);color:var(--inv-fg);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px"><div style="font-size:12px;font-weight:700;letter-spacing:.1em">為你推薦</div><div style="font-size:14px;line-height:1.6">依你的資料(' + b.tier + '身形、' + S.h + ' cm):' + rec.why + extra + '</div><div style="display:flex;gap:8px;flex-wrap:wrap">' +
+    rec.ids.map((id) => '<button data-a="style" data-v="' + id + '" style="min-height:44px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;padding:0 16px;font-size:14px;font-weight:700">' + STYLES[id].name + '</button>').join('') + '</div></div>' +
+    '<div class="hscroll">' + chips(STYLE_IDS.map((id) => ({ id, label: STYLES[id].name })), S.styleId, 'style') + '</div>' +
+    '<div class="card" style="padding:0;gap:0;overflow:hidden"><div style="display:flex;height:84px">' + st.pal.map((c) => '<div style="flex:1 1 0;background:' + c + '"></div>').join('') + '</div><div class="cardbody">' +
+    '<div style="display:flex;flex-direction:column;gap:14px"><div><div style="font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted)">' + st.en + '</div><div style="font-family:var(--serif);font-size:24px;font-weight:700;margin-top:2px">' + st.name + '</div></div><p style="font-size:14px;line-height:1.7">' + st.desc + '</p><div style="display:flex;gap:6px;flex-wrap:wrap">' + st.kw.map((k) => '<span class="pill">' + k + '</span>').join('') + '</div></div>' +
+    '<div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:700">代表單品</div>' + pieces + '</div><div style="display:flex;flex-direction:column;gap:8px"><button class="btn" data-a="styleLooks">看這個風格的穿搭照</button><button class="btn2" data-a="styleBrands">找這個風格的品牌</button></div></div></div></div>';
+}
+
+function viewBrands() {
+  const keys = S.fPart === 'all' ? ['top', 'outer', 'bottom', 'shoe'] : [S.fPart];
+  const res = BRANDS.filter((b) => (S.fStyle === 'all' || b.styles.includes(S.fStyle)) && (S.fTier === 'all' || b.tier === S.fTier)).map((b) => {
+    const names = [];
+    keys.forEach((k) => (b.parts[k] || []).forEach((id) => names.push({ part: PARTS[k], name: nameOf(k, id) })));
+    return { b, names: names.slice(0, 6) };
+  }).filter((r) => r.names.length);
+  const cardHtml = res.map((r) => '<div class="card" style="gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:var(--serif);font-size:20px;font-weight:700">' + r.b.name + '</div><span style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--inv-bg);color:var(--inv-fg)">' + TIER[r.b.tier] + '</span></div><div class="note">' + r.b.styles.map((x) => STYLES[x].name.replace('風', '')).join('・') + '・' + r.b.ch + '</div><div style="font-size:13px;line-height:1.6">' + r.b.note + '</div><div style="display:flex;gap:6px;flex-wrap:wrap">' + r.names.map((p) => '<span class="pill"><span style="color:var(--muted)">' + p.part + '</span> ' + p.name + '</span>').join('') + '</div></div>').join('');
+  return '<div><h1 class="h1">品牌建議</h1><p class="sub">勾選條件,篩出適合的品牌與品項。</p></div><div class="brandgrid"><div style="display:flex;flex-direction:column;gap:10px">' +
+    '<div style="font-size:13px;font-weight:700">風格</div><div class="hscroll">' + chips([{ id: 'all', label: '全部' }].concat(STYLE_IDS.map((id) => ({ id, label: STYLES[id].name }))), S.fStyle, 'fstyle') + '</div>' +
+    '<div style="font-size:13px;font-weight:700">價位</div><div class="hscroll">' + chips([{ id: 'all', label: '不限' }, { id: 'budget', label: '平價' }, { id: 'mid', label: '中價' }, { id: 'high', label: '高價' }], S.fTier, 'ftier') + '</div>' +
+    '<div style="font-size:13px;font-weight:700">部位</div><div class="hscroll">' + chips([{ id: 'all', label: '全部' }, { id: 'outer', label: '外套' }, { id: 'top', label: '上衣' }, { id: 'bottom', label: '下身' }, { id: 'shoe', label: '鞋' }], S.fPart, 'fpart') + '</div></div>' +
+    '<div style="display:flex;flex-direction:column;gap:14px;min-width:0"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:14px;font-weight:700">符合條件:' + res.length + ' 個品牌</div><div class="note">示意資料</div></div>' +
+    (res.length ? '' : '<div style="padding:20px;border-radius:16px;background:var(--surface2);font-size:14px;line-height:1.6">沒有符合的品牌,放寬一個條件再試試。</div>') +
+    '<div class="res">' + cardHtml + '</div><div class="note">價位帶僅為大致分級,實際售價與通路請以品牌官方資訊為準。</div></div></div>';
+}
+
+// ===== 穿搭圖鑑(2D,照片優先)=====
+const CN = { 奶油: '#EDE6D6', 卡其: '#C9B79C', 棕: '#8B5E3C', 丹寧藍: '#4A6A8E', 深藍: '#27344F', 黑: '#2B2B2B', 橄欖綠: '#6B7048', 橘: '#C8742E', 粉: '#C79A9A', 黃: '#E2B84A', 藍: '#2F5FB0', 淺丹寧: '#B9C4C4', 灰丹寧: '#7C8790' };
+const mkLook = (id, style, g, title, note, items, credit) => ({
+  id, style, g, title, note, credit,
+  items: items.map((i) => ({ part: i[0], name: nameOf(i[0], i[1]), cname: i[2], hex: CN[i[2]] }))
+});
+const LOOKS = [
+  mkLook('workwear-m-1', 'workwear', 'm', '緞面飛行外套', '黑色緞面飛行外套敞開穿,裡面是黑色圖案T恤,下身灰藍水洗寬版牛仔褲,黑色工裝鞋與米色棒球帽讓全身以深色為主、帽子做亮點。', [['top', 'tee', '黑'], ['outer', 'bomber', '黑'], ['bottom', 'jeans', '灰丹寧'], ['shoe', 'boot', '黑'], ['acc', 'cap', '卡其']], '使用者本人提供'),
+  mkLook('workwear-m-2', 'workwear', 'm', '綠格紋短袖與水洗寬褲', '橄欖綠格紋開領短袖襯衫搭淺色水洗寬版牛仔褲,藍灰球鞋與深色帽子讓重心落在下半身,屬於輕鬆的美式休閒。', [['top', 'camp', '橄欖綠'], ['bottom', 'jeans', '淺丹寧'], ['shoe', 'sneaker', '深藍'], ['acc', 'cap', '黑']], '使用者本人提供'),
+  mkLook('workwear-m-3', 'workwear', 'm', '橘棕法蘭絨格紋', '橘棕色漸層法蘭絨格紋襯衫敞穿袖子捲起,搭灰藍直筒寬褲與黑色厚底鞋,暖色上衣與冷色下身形成對比。', [['top', 'plaid', '橘'], ['bottom', 'jeans', '灰丹寧'], ['shoe', 'boot', '黑'], ['acc', 'cap', '棕']], '使用者本人提供'),
+  mkLook('workwear-f-1', 'workwear', 'f', '高腰工裝', '襯衫下擺紮進高腰牛仔褲,外面套工裝外套,拉長腿線。', [['top', 'plaid', '卡其'], ['outer', 'chore', '棕'], ['bottom', 'jeans', '丹寧藍'], ['shoe', 'boot', '黑']]),
+  mkLook('workwear-f-2', 'workwear', 'f', '丹寧日常', '深藍牛仔外套配奶油色T恤與卡其寬褲,球鞋讓整體輕鬆。', [['top', 'henley', '奶油'], ['outer', 'denim', '深藍'], ['bottom', 'cargo', '卡其'], ['shoe', 'sneaker', '奶油']]),
+  mkLook('japan-m-1', 'japan', 'm', '粉色緞面條紋襯衫', '粉色緞面條紋短袖襯衫寬鬆下擺,內搭奶油色針織背心,下身用深色水洗超寬牛褲與黑色厚底鞋壓住重心,上下都是大量體。', [['top', 'camp', '粉'], ['bottom', 'jeans', '深藍'], ['shoe', 'boot', '黑'], ['acc', 'cap', '卡其']], '使用者本人提供'),
+  mkLook('japan-m-2', 'japan', 'm', '黃色開領襯衫與寬褲', '黃色開領短袖襯衫搭深藍水洗超寬牛仔褲,再用同色系的黃色靴子呼應上身,黑色帽子把視覺收回來。', [['top', 'camp', '黃'], ['bottom', 'jeans', '深藍'], ['shoe', 'boot', '黃'], ['acc', 'cap', '黑']], '使用者本人提供'),
+  mkLook('japan-f-1', 'japan', 'f', '柔和層次', '卡其針織衫外搭丹寧外套,奶油色寬褲讓整體偏柔和。', [['top', 'knit', '卡其'], ['outer', 'denim', '丹寧藍'], ['bottom', 'cargo', '奶油'], ['shoe', 'sneaker', '奶油']]),
+  mkLook('japan-f-2', 'japan', 'f', '工裝黑白', '黑色上衣加卡其工裝外套,牛仔褲與黑球鞋讓重心穩定。', [['top', 'henley', '黑'], ['outer', 'chore', '卡其'], ['bottom', 'jeans', '深藍'], ['shoe', 'sneaker', '黑']]),
+  mkLook('oldmoney-m-1', 'oldmoney', 'm', '深藍西裝外套', '牛津襯衫、深藍西裝外套與卡其西裝褲,配棕色樂福鞋。', [['top', 'oxford', '奶油'], ['outer', 'blazer', '深藍'], ['bottom', 'slacks', '卡其'], ['shoe', 'loafer', '棕']]),
+  mkLook('oldmoney-m-2', 'oldmoney', 'm', '泡泡紗襯衫與卡其褲', '奶油色泡泡紗寬版襯衫配卡其寬版棉褲與黑色皮帶,內搭米色背心,涼鞋與棒球帽讓復古學院感帶點度假氣息。', [['top', 'oxford', '奶油'], ['bottom', 'slacks', '卡其'], ['shoe', 'sandal', '棕'], ['acc', 'belt', '黑'], ['acc', 'cap', '卡其']], '使用者本人提供'),
+  mkLook('smartcasual-m-1', 'smartcasual', 'm', '華夫格亨利與寬褲', '卡其華夫格亨利領搭黑色寬版打褶西裝褲,黑色樂福鞋、皮帶與帽子的深色互相呼應,休閒單品靠剪裁做出整齊感。', [['top', 'henley', '卡其'], ['bottom', 'slacks', '黑'], ['shoe', 'loafer', '黑'], ['acc', 'cap', '卡其'], ['acc', 'belt', '黑']], '使用者本人提供'),
+  mkLook('smartcasual-m-2', 'smartcasual', 'm', '短版條紋襯衫與打褶褲', '奶油色細條紋短版寬襯衫內搭深色上衣,下身是黑色寬版打褶西裝褲,厚底皮鞋讓整體有份量,輪廓乾淨。', [['top', 'oxford', '奶油'], ['bottom', 'slacks', '黑'], ['shoe', 'boot', '黑'], ['acc', 'cap', '卡其']], '使用者本人提供'),
+  mkLook('smartcasual-m-3', 'smartcasual', 'm', '復古領短袖與樂福鞋', '杏黃色復古大領短袖襯衫搭灰藍水洗寬版牛仔褲、黑色皮帶與樂福鞋,襯衫領型與皮鞋把休閒牛仔變得整齊。', [['top', 'camp', '黃'], ['bottom', 'jeans', '灰丹寧'], ['shoe', 'loafer', '黑'], ['acc', 'belt', '黑'], ['acc', 'cap', '棕']], '使用者本人提供'),
+  mkLook('smartcasual-f-1', 'smartcasual', 'f', '針織與直筒西裝褲', '卡其針織衫配黑色直筒西裝褲,用黑色樂福鞋收尾,簡單但有線條。', [['top', 'knit', '卡其'], ['bottom', 'slacks', '黑'], ['shoe', 'loafer', '黑']]),
+  mkLook('smartcasual-f-2', 'smartcasual', 'f', '襯衫配深藍褲', '奶油色牛津襯衫與深藍西裝褲,棕色樂福鞋讓色調偏暖。', [['top', 'oxford', '奶油'], ['bottom', 'slacks', '深藍'], ['shoe', 'loafer', '棕']]),
+  mkLook('oldmoney-f-1', 'oldmoney', 'f', '學院式剪裁', '合身牛津襯衫與深藍西裝外套,下身選卡其直筒西裝褲。', [['top', 'oxford', '奶油'], ['outer', 'blazer', '深藍'], ['bottom', 'slacks', '卡其'], ['shoe', 'loafer', '棕']]),
+  mkLook('oldmoney-f-2', 'oldmoney', 'f', '奶油針織日常', '深藍針織衫配奶油色西裝褲,黑色樂福鞋收斂視覺。', [['top', 'knit', '深藍'], ['bottom', 'slacks', '奶油'], ['shoe', 'loafer', '黑']]),
+  mkLook('korean-m-1', 'korean', 'm', '藍色校園T恤', '寶藍色校園字樣寬版T恤搭淺色水洗寬褲,海軍藍慢跑鞋與白色棒球帽,用高彩度單品配淺色下身,輕鬆又乾淨。', [['top', 'tee', '藍'], ['bottom', 'jeans', '淺丹寧'], ['shoe', 'sneaker', '深藍'], ['acc', 'cap', '奶油']], '使用者本人提供'),
+  mkLook('korean-m-2', 'korean', 'm', '襯衫加直筒褲', '牛津襯衫與卡其直筒褲,簡單的兩件靠比例取勝。', [['top', 'oxford', '奶油'], ['bottom', 'slacks', '卡其'], ['shoe', 'sneaker', '奶油']]),
+  mkLook('korean-f-1', 'korean', 'f', '單色套裝感', '奶油針織衫與黑色西裝外套、西裝褲,以材質做出層次。', [['top', 'knit', '奶油'], ['outer', 'blazer', '黑'], ['bottom', 'slacks', '黑'], ['shoe', 'sneaker', '奶油']]),
+  mkLook('korean-f-2', 'korean', 'f', '簡約襯衫', '奶油襯衫與卡其西裝褲,黑色球鞋讓畫面更俐落。', [['top', 'oxford', '奶油'], ['bottom', 'slacks', '卡其'], ['shoe', 'sneaker', '黑']])
+];
+const HAS_PHOTO = new Set(['workwear-m-1', 'smartcasual-m-2', 'workwear-m-2', 'japan-m-1', 'workwear-m-3', 'oldmoney-m-2', 'smartcasual-m-3', 'korean-m-1', 'japan-m-2', 'smartcasual-m-1']);
+LOOKS.sort((a, b) => (HAS_PHOTO.has(b.id) ? 1 : 0) - (HAS_PHOTO.has(a.id) ? 1 : 0));
+const lookById = (id) => LOOKS.find((l) => l.id === id);
+const GNAME = { m: '男', f: '女' };
+
+// 使用者上傳的照片:存在瀏覽器的 IndexedDB(僅這個瀏覽器可見)
+const userPhotos = {};
+let photoTarget = null;
+const IDB = {
+  db: null,
+  open() {
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise((res, rej) => {
+      try {
+        const r = indexedDB.open('looks-photos', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('p');
+        r.onsuccess = () => { this.db = r.result; res(r.result); };
+        r.onerror = () => rej(r.error);
+      } catch (e) { rej(e); }
+    });
+  },
+  async all() {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const out = {}, cur = db.transaction('p').objectStore('p').openCursor();
+      cur.onsuccess = () => { const c = cur.result; if (c) { out[c.key] = c.value; c.continue(); } else res(out); };
+      cur.onerror = () => rej(cur.error);
+    });
+  },
+  async put(id, blob) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('p', 'readwrite'); t.objectStore('p').put(blob, id); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
+  async del(id) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('p', 'readwrite'); t.objectStore('p').delete(id); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+};
+const photoURL = (id) => userPhotos[id] || 'photos/' + id + '.jpg';
+function fileToBlob(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1800 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      c.toBlob((b) => (b ? res(b) : rej(new Error('encode'))), 'image/jpeg', 0.9);
+    };
+    img.onerror = () => rej(new Error('load'));
+    img.src = u;
+  });
+}
+
+const phHtml = (l, big) => {
+  const bands = l.items.map((i) => '<i style="background:' + i.hex + '"></i>').join('');
+  return '<div class="ph' + (big ? ' big' : '') + '"><div class="bands">' + bands + '</div><div class="ghost"><span>照片待補</span><span style="opacity:.85">' + (big ? '建議 3:4 直式、長邊 1600px 以上' : STYLES[l.style].name) + '</span></div><img src="' + photoURL(l.id) + '" alt="' + l.title + '" loading="lazy" decoding="async"></div>';
+};
+
+function viewLooks() {
+  const b = bodyInfo();
+  if (S.look) {
+    const l = lookById(S.look), st = STYLES[l.style];
+    const list = LOOKS.filter((x) => (S.lStyle === 'all' || x.style === S.lStyle) && (S.lGender === 'all' || x.g === S.lGender));
+    const idx = list.findIndex((x) => x.id === l.id);
+    const prev = list.length > 1 ? list[(idx + list.length - 1) % list.length] : null, next = list.length > 1 ? list[(idx + 1) % list.length] : null;
+    const tip = (b.bmi < 18.5 ? '你的身形偏瘦:可以學這套的層次與厚料,增加視覺份量。' : b.bmi < 24 ? '你的身形標準:這套的比例可以直接參考,先從單品顏色開始換。' : '你的身形偏壯:挑挺度足的布料與深色,肩線要合身。') + (S.h < 165 ? ' 身高偏矮時,上衣短一點、下身用同色系延伸。' : S.h >= 178 ? ' 身高有優勢,可以嘗試更長的外套。' : '');
+    const rows = l.items.map((i) => '<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)"><span style="width:22px;height:22px;border-radius:50%;background:' + i.hex + ';box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);flex:0 0 auto"></span><span class="note" style="width:44px">' + PARTS[i.part] + '</span><span style="font-weight:700;flex:1">' + i.name + '</span><span class="note">' + i.cname + '</span></div>').join('');
+    const mine = !!userPhotos[l.id];
+    return '<div><button class="btn2" data-a="closeLook" style="min-height:44px">← 回到圖鑑</button></div>' +
+      '<div class="ldetail"><figure style="margin:0;display:flex;flex-direction:column;gap:8px">' + phHtml(l, true) + '<figcaption class="note">照片來源與授權:' + (l.credit || '[待填]') + '。' + (mine ? '目前顯示你上傳的照片。' : '') + '</figcaption></figure>' +
+      '<div style="display:flex;flex-direction:column;gap:18px;min-width:0"><div><div class="note" style="letter-spacing:.14em;font-weight:700">' + st.en + '・' + GNAME[l.g] + '</div><h1 class="h1" style="margin-top:4px">' + l.title + '</h1><p style="margin-top:8px;font-size:14px;line-height:1.7">' + l.note + '</p></div>' +
+      '<div style="display:flex;height:40px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)">' + l.items.map((i) => '<div style="flex:1;background:' + i.hex + '"></div>').join('') + '</div>' +
+      '<div><div style="font-size:13px;font-weight:700;margin-bottom:2px">單品與配色</div>' + rows + '</div>' +
+      '<div style="background:var(--surface2);border-radius:12px;padding:12px 14px"><div style="font-size:12px;font-weight:700;color:var(--accent)">依你的資料(' + b.tier + '身形、' + S.h + ' cm)</div><div style="font-size:14px;line-height:1.6;margin-top:2px">' + tip + '</div></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="lookBrands" data-v="' + l.id + '">找這套的品牌</button><button class="btn2" data-a="pick" data-v="' + l.id + '">' + (mine ? '更換照片' : '放入我的照片') + '</button>' + (mine ? '<button class="btn2" data-a="unpick" data-v="' + l.id + '">移除我的照片</button>' : '') + '</div>' +
+      (prev ? '<div style="display:flex;gap:8px"><button class="chip" data-a="openLook" data-v="' + prev.id + '">← ' + prev.title + '</button><button class="chip" data-a="openLook" data-v="' + next.id + '">' + next.title + ' →</button></div>' : '') +
+      '</div></div>';
+  }
+  const list = LOOKS.filter((x) => (S.lStyle === 'all' || x.style === S.lStyle) && (S.lGender === 'all' || x.g === S.lGender));
+  const cards = list.map((l) => '<button class="look" data-a="openLook" data-v="' + l.id + '" aria-label="' + l.title + '">' + phHtml(l, false) + '<div><div style="font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.3">' + l.title + '</div><div class="note">' + STYLES[l.style].name + '・' + GNAME[l.g] + '</div></div></button>').join('');
+  return '<div><h1 class="h1">穿搭圖鑑</h1><p class="sub">照片為主,點進去看單品、配色與適合的品牌。</p></div>' +
+    '<div style="display:flex;flex-direction:column;gap:10px"><div class="hscroll">' + chips([{ id: 'all', label: '全部風格' }].concat(STYLE_IDS.map((id) => ({ id, label: STYLES[id].name }))), S.lStyle, 'lstyle') + '</div>' +
+    '<div class="hscroll">' + chips([{ id: 'all', label: '男女皆可' }, { id: 'm', label: '男' }, { id: 'f', label: '女' }], S.lGender, 'lgender') + '</div></div>' +
+    '<div class="lgrid">' + cards + '</div>' +
+    '<div class="card" style="flex-direction:row;gap:14px;align-items:flex-start"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700">關於照片</div><p class="note" style="margin-top:4px">已放入 ' + HAS_PHOTO.size + ' 張實拍照片,其餘是色彩示意卡,換成實拍後版面會直接顯示。你也可以在每一套的詳細頁放入自己的照片,只存在這個瀏覽器。照片請使用你擁有或已取得授權的圖片。</p></div></div>';
+}
+const VIEWS = { home: viewHome, tips: viewTips, styles: viewStyles, looks: viewLooks, brands: viewBrands };
+
+// ===== 導覽與事件 =====
+function renderNav() {
+  $('#topnav').innerHTML = NAV.map((n) => '<button class="navlink' + (S.screen === n[0] ? ' on' : '') + '" data-a="go" data-v="' + n[0] + '">' + n[1] + '</button>').join('');
+  $('#bottomnav').innerHTML = NAV.map((n) => '<button class="tabbtn' + (S.screen === n[0] ? ' on' : '') + '" data-a="go" data-v="' + n[0] + '">' + svg(n[0]) + n[2] + '</button>').join('');
+}
+function markImgs() { document.querySelectorAll('.ph img').forEach((i) => { if (i.complete && i.naturalWidth) i.classList.add('ok'); }); }
+function show(name) {
+  S.screen = name;
+  for (const k of ['home', 'tips', 'styles', 'looks', 'brands']) $('#s-' + k).hidden = k !== name;
+  $('#s-' + name).innerHTML = VIEWS[name]();
+  if (name === 'home') updSaved();
+  if (name === 'looks') markImgs();
+  renderNav();
+  $('.scroll').scrollTop = 0;
+  if (location.hash !== '#' + name) { try { history.replaceState(null, '', '#' + name); } catch (e) { /* ignore */ } }
+}
+const rerender = () => { const st = $('.scroll').scrollTop; $('#s-' + S.screen).innerHTML = VIEWS[S.screen](); if (S.screen === 'home') updSaved(); if (S.screen === 'looks') markImgs(); $('.scroll').scrollTop = st; };
+
+document.addEventListener('load', (e) => { if (e.target && e.target.tagName === 'IMG' && e.target.closest('.ph')) e.target.classList.add('ok'); }, true);
+document.addEventListener('error', (e) => { if (e.target && e.target.tagName === 'IMG' && e.target.closest('.ph')) e.target.remove(); }, true);
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-a]');
+  if (!t) return;
+  const a = t.dataset.a, v = t.dataset.v;
+  switch (a) {
+    case 'go': if (v === 'looks' && S.screen === 'looks') S.look = null; show(v); return;
+    case 'gender': S.gender = v; S.saved = false; break;
+    case 'save': S.saved = true; updSaved(); return;
+    case 'tipcat': S.tipCat = v; break;
+    case 'pal': S.palette = +v; break;
+    case 'hue': S.hue = +v; break;
+    case 'wmode': S.wmode = v; break;
+    case 'fit': S.fitIdx = +v; break;
+    case 'tuck': S.tuck = !S.tuck; break;
+    case 'style': S.styleId = v; break;
+    case 'styleLooks': S.lStyle = S.styleId; S.look = null; show('looks'); return;
+    case 'styleBrands': S.fStyle = S.styleId; show('brands'); return;
+    case 'lookBrands': S.fStyle = lookById(v).style; show('brands'); return;
+    case 'lstyle': S.lStyle = v; S.look = null; break;
+    case 'lgender': S.lGender = v; S.look = null; break;
+    case 'openLook': S.look = v; rerender(); $('.scroll').scrollTop = 0; return;
+    case 'closeLook': S.look = null; break;
+    case 'pick': photoTarget = v; $('#photo-in').click(); return;
+    case 'unpick': {
+      if (userPhotos[v]) { URL.revokeObjectURL(userPhotos[v]); delete userPhotos[v]; }
+      IDB.del(v).catch(() => {});
+      break;
+    }
+    case 'fstyle': S.fStyle = v; break;
+    case 'ftier': S.fTier = v; break;
+    case 'fpart': S.fPart = v; break;
+    default: return;
+  }
+  rerender();
+});
+document.addEventListener('input', (e) => {
+  const t = e.target, k = t.dataset && t.dataset.in;
+  if (!k) return;
+  S[k] = +t.value;
+  const unit = { h: 'cm', w: 'kg', age: '歲' }[k];
+  $('#lab-' + k).textContent = t.value + ' ' + unit;
+  S.saved = false; updSaved();
+});
+$('#photo-in').addEventListener('change', async (e) => {
+  const f = e.target.files && e.target.files[0], id = photoTarget;
+  e.target.value = '';
+  if (!f || !id) return;
+  try {
+    const blob = await fileToBlob(f);
+    if (userPhotos[id]) URL.revokeObjectURL(userPhotos[id]);
+    userPhotos[id] = URL.createObjectURL(blob);
+    IDB.put(id, blob).catch(() => {});
+    if (S.screen === 'looks') rerender();
+  } catch (err) { console.error(err); }
+});
+window.addEventListener('hashchange', () => { const n = location.hash.slice(1); if (NAV.some((x) => x[0] === n) && n !== S.screen) show(n); });
+{ const n = location.hash.slice(1); show(NAV.some((x) => x[0] === n) ? n : 'home'); }
+IDB.all().then((all) => {
+  let any = false;
+  for (const id of Object.keys(all)) { userPhotos[id] = URL.createObjectURL(all[id]); any = true; }
+  if (any && S.screen === 'looks') rerender();
+}).catch(() => {});
+</script>
+
+</body></html>
