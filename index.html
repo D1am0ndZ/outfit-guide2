@@ -173,7 +173,7 @@ const BRANDS = [
   { name: 'Converse', tier: 'budget', styles: ['workwear', 'japan', 'korean'], ch: '實體門市・電商平台', note: '帆布球鞋百搭,各風格都能當入門鞋款。', parts: { top: [], outer: [], bottom: [], shoe: ['sneaker'] } },
   { name: 'New Balance', tier: 'mid', styles: ['japan', 'korean', 'oldmoney'], ch: '專賣店・官方網站', note: '復古慢跑鞋型,低調耐看,搭配彈性大。', parts: { top: [], outer: [], bottom: [], shoe: ['sneaker'] } },
   { name: 'Clarks', tier: 'mid', styles: ['oldmoney', 'korean', 'smartcasual'], ch: '專櫃・官方網站', note: '樂福鞋與皮鞋穩定,適合通勤與老錢風。', parts: { top: [], outer: [], bottom: [], shoe: ['loafer'] } },
-  { name: 'Dr. Martens', tier: 'high', styles: ['workwear', 'japan', 'smartcasual'], ch: '專賣店・官方網站', note: '經典馬汀靴與厚底樂福鞋,為造型加分。', parts: { top: [], outer: [], bottom: [], shoe: ['boot', 'loafer'] } },
+  { name: 'Dr. Martens', tier: 'high', styles: ['workwear', 'japan', 'smartcasual'], ch: '海外官方網站(台灣門市已停止營運)', note: '經典馬汀靴與厚底樂福鞋。注意:據媒體報導,台灣經銷商 SHOEX 已確認退出台灣市場(2026/04 清倉),購買請改看海外官網或其他通路。', parts: { top: [], outer: [], bottom: [], shoe: ['boot', 'loafer'] } },
   { name: 'Timberland', tier: 'high', styles: ['workwear'], ch: '專賣店・官方網站', note: '工裝靴代表,與丹寧、大地色最搭。', parts: { top: [], outer: [], bottom: [], shoe: ['boot'] } }
 ];
 const TIER = { budget: '平價', mid: '中價', high: '高價' };
@@ -186,6 +186,23 @@ const DEALS = [
   { brand: 'GU', badge: '已結束', ended: true, title: 'GU 感謝祭', sub: '2026/11/06–11/12・滿額贈隨行杯', url: 'https://faq-tw.gu-global.com/articles/zh_TW/Knowledge/000008100' },
   { brand: 'UNIQLO', badge: '進行中', title: '人氣商品期間限定優惠', sub: '官網公告進行中(未標示截止日)・以官網為準', url: 'https://www.uniqlo.com/tw/zh_TW/' },
   { brand: 'GU', badge: '官網', title: '查看 GU 最新優惠', sub: '優惠隨時更新・以官網公告為準', url: 'https://www.gu-global.com/tw/zh_TW/' }
+];
+const BRAND_NEWS = [
+  { b: 'UNIQLO', t: 'Uniqlo U 2026 秋冬(創立 10 週年);官網首頁標示「人氣商品期間限定優惠中」。', src: '官方', url: 'https://www.uniqlo.com/tw/zh_TW/' },
+  { b: 'GU', t: '感謝祭已於 11/12 結束;10/30 聯名 ENGINEERED GARMENTS 配件上市。', src: '官方・媒體', url: 'https://www.gu-global.com/tw/zh_TW/' },
+  { b: 'Carhartt WIP', t: 'FW26 系列(2026/07/31 官方發布):OG Trucker、Stanwood 外套、Oakland 丹寧、Atoka 羊毛系列等。', src: '官方', url: 'https://newsroom.carhartt-wip.com/carhartt-wip-fall-winter-2026-collection' },
+  { b: 'Ralph Lauren', t: 'Holiday 2026 禮品與系列上線;官網黑色星期五活動(美國)11/24–11/30 全站精選 7 折。', src: '官方(美國站)', url: 'https://www.ralphlauren.com/gifts-holiday' },
+  { b: 'Brooks Brothers', t: '官網黑五與網一(美國站)標示 11/27、11/30,最高 4 折。', src: '官方(美國站)', url: 'https://www.brooksbrothers.com/black-friday-cyber-monday-deals.html' },
+  { b: 'Dr. Martens', t: '台灣經銷商 SHOEX 已確認品牌退出台灣市場,2026/04 起清倉。', src: '媒體', url: 'https://www.businesstoday.com.tw/article/category/183030/post/202604040007/' },
+  { b: 'ZARA', t: '台灣官網目前只有特價分類,沒有標示活動期間。', src: '官方', url: 'https://www.zara.com/tw/' },
+  { b: 'BEAMS', t: '請見官網的最新消息與聯名公告。', src: '尚未取得官方內容', url: 'https://www.beams.co.jp/' },
+  { b: 'lativ', t: '請見官網。', src: '尚未取得官方內容', url: 'https://www.lativ.com.tw/' },
+  { b: "Levi's", t: '請見官網。', src: '尚未取得官方內容', url: 'https://www.levis.com.tw/' },
+  { b: 'Dickies', t: '請見官網。', src: '尚未取得官方內容', url: 'https://www.dickies.com.tw/' },
+  { b: 'Converse', t: '請見官網。', src: '尚未取得官方內容', url: 'https://www.converse.com.tw/' },
+  { b: 'New Balance', t: '請見官網。', src: '尚未取得官方內容', url: 'https://www.newbalance.com.tw/' },
+  { b: 'Clarks', t: '請見官網。', src: '尚未取得官方內容', url: 'https://www.clarks.com.tw/' },
+  { b: 'Timberland', t: '請見官網。', src: '尚未取得官方內容', url: 'https://www.timberland.com.tw/' }
 ];
 const PALETTES = [
   { name: '大地色系', c: ['#8B6B4A', '#D9CFB8', '#B5532F'], n: ['駝棕', '奶油', '鏽橘'] },
@@ -261,12 +278,14 @@ function viewHome() {
   const b = bodyInfo();
   const news = NEWS.map((n) => '<a href="' + n.url + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;flex:0 0 256px;min-height:140px;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:' + n.bg + ';color:' + n.fg + '"><div style="font-size:12px;font-weight:700;letter-spacing:.1em">' + n.brand + '・' + n.tag + '</div><div><div style="font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.3">' + n.title + '</div><div style="font-size:12px;margin-top:4px">' + n.sub + '</div></div></a>').join('');
   const deals = DEALS.map((d) => '<a class="card" href="' + d.url + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;flex:0 0 220px;gap:10px' + (d.ended ? ';opacity:.7' : '') + '"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">' + d.brand + '</span><span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:' + (d.ended ? 'var(--surface2)' : 'var(--accent)') + ';color:' + (d.ended ? 'var(--muted)' : 'var(--on-accent)') + '">' + d.badge + '</span></div><div style="font-family:var(--serif);font-size:18px;font-weight:700">' + d.title + '</div><div class="note">' + d.sub + '</div></a>').join('');
+  const bn = '<div class="card" style="gap:0;padding:4px 16px">' + BRAND_NEWS.map((x, i) => '<a href="' + x.url + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;display:block;padding:12px 0;' + (i ? 'border-top:1px solid var(--line)' : '') + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font-size:14px;font-weight:700">' + x.b + '</span><span class="note" style="font-size:11px;white-space:nowrap">' + x.src + '</span></div><div class="note" style="font-size:13px;margin-top:2px">' + x.t + '</div></a>').join('') + '</div>';
   const tile = (k, t, s) => '<button class="tile" data-a="go" data-v="' + k + '" aria-label="' + t + '">' + svg(k, 26) + '<div><div style="font-size:16px;font-weight:700">' + t + '</div><div class="note" style="margin-top:2px">' + s + '</div></div></button>';
   const slider = (id, label, min, max, val, unit) => '<div><div style="display:flex;justify-content:space-between;font-size:14px"><label for="in-' + id + '" style="font-weight:500">' + label + '</label><span style="font-weight:700" id="lab-' + id + '">' + val + ' ' + unit + '</span></div><input id="in-' + id + '" type="range" data-in="' + id + '" min="' + min + '" max="' + max + '" step="1" value="' + val + '"></div>';
   return '<div><div class="note" style="letter-spacing:.12em">2026・11</div><h1 class="h1" style="font-size:34px;line-height:1.2">穿搭攻略</h1><p class="sub">從色彩、版型到風格,找到適合你的穿法。</p></div>' +
     '<div class="cols"><div class="col-main">' +
     '<section><div class="sechead"><h2 class="h2">新品上市</h2><span class="note">資料整理於 2026/11/30</span></div><div class="cards">' + news + '</div></section>' +
     '<section><div class="sechead"><h2 class="h2">優惠活動</h2><span class="note">以品牌官網為準</span></div><div class="cards">' + deals + '</div></section>' +
+    '<section><div class="sechead"><h2 class="h2">品牌最新消息</h2><span class="note">整理於 2026/11/30</span></div>' + bn + '</section>' +
     '<section><h2 class="h2" style="margin-bottom:12px">功能</h2><div class="feat">' + tile('tips', '穿搭小技巧', '色彩・版型・比例') + tile('styles', '風格展現', '工裝・日系・老錢') + tile('looks', '穿搭圖鑑', '照片・單品・配色') + tile('brands', '品牌建議', '依風格・價位篩選') + '</div></section>' +
     '</div>' +
     '<section class="card"><div><h2 class="h2">你的基本資料</h2><p class="note" style="margin-top:4px">用來推薦適合你的風格與版型,僅作為示範,不會上傳。</p></div>' +
